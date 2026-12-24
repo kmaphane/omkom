@@ -2263,7 +2263,7 @@ body:has(.omkom-site).locked {
 }
 html:has(.omkom-site) {
     scroll-behavior: smooth;
-    scroll-padding-top: 25px;
+    scroll-padding-top: 96px;
 }
 @media (prefers-reduced-motion: reduce) {
     html:has(.omkom-site) {
@@ -2344,5 +2344,100 @@ html:has(.omkom-site) {
     .dark .omkom-site .details-btn:hover {
         background: var(--omkom-cyan);
         color: var(--omkom-ink);
+    }
+}
+
+/* Hero background: cream in light mode, ink in dark mode, with an oversized
+   watermark of the OMKOM symbol behind the headline. */
+.omkom-site .hero {
+    position: relative;
+    isolation: isolate;
+}
+.omkom-site .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: -10%;
+    aspect-ratio: 1;
+    background: url('/omkom/brand/omkom-symbol.svg') center / contain no-repeat;
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+    opacity: 0.07;
+    pointer-events: none;
+}
+.dark .omkom-site .hero::before {
+    opacity: 0.06;
+}
+html:not(.dark) .omkom-site :is(header, #mobile-nav, .hero) {
+    --muted: #5b6563;
+    --line: #e7dfcc;
+    background: var(--omkom-cream);
+    color: var(--omkom-ink);
+    box-shadow: 0 0 0 100vmax var(--omkom-cream);
+}
+html:not(.dark) .omkom-site :is(header, #mobile-nav, .hero) .button {
+    background: var(--omkom-ink);
+    color: var(--omkom-cream);
+}
+html:not(.dark) .omkom-site .hero h1 em {
+    color: var(--omkom-orange);
+}
+html:not(.dark) .omkom-site .theme-toggle {
+    color: var(--omkom-ink);
+    box-shadow: inset 0 0 0 1px rgb(2 27 37 / 0.3);
+}
+html:not(.dark) .omkom-site .focus-strip {
+    background: var(--omkom-white);
+}
+@media (hover: hover) {
+    html:not(.dark) .omkom-site .theme-toggle:hover {
+        background: var(--omkom-ink);
+        color: var(--omkom-cream);
+    }
+}
+@media (max-width: 600px) {
+    .omkom-site .hero::before {
+        left: -40%;
+    }
+}
+
+/* Sticky top bar: the header (and the phone menu when open) stays in view
+   and compacts once the page scrolls. */
+.omkom-site .site-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+.omkom-site .site-top header {
+    transition: min-height 0.2s ease-out;
+}
+.omkom-site .site-top.scrolled header {
+    min-height: 76px;
+}
+.omkom-site .site-top::after {
+    content: '';
+    position: absolute;
+    left: -100vmax;
+    right: -100vmax;
+    bottom: 0;
+    height: 1px;
+    background: rgb(2 27 37 / 0.12);
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+}
+.dark .omkom-site .site-top::after {
+    background: rgb(255 253 241 / 0.14);
+}
+.omkom-site .site-top.scrolled::after {
+    opacity: 1;
+}
+.omkom-site #mobile-nav.open {
+    margin-bottom: 0;
+    padding-bottom: 33px;
+}
+@media (max-width: 600px) {
+    .omkom-site .site-top.scrolled header {
+        min-height: 68px;
     }
 }

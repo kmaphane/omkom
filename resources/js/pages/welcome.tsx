@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { PortfolioDialog } from '@/components/portfolio-dialog';
 import { ProjectPreview } from '@/components/project-preview';
@@ -30,6 +31,14 @@ export default function Welcome() {
     } = usePortfolio();
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const isDark = resolvedAppearance === 'dark';
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const update = () => setScrolled(window.scrollY > 8);
+        update();
+        window.addEventListener('scroll', update, { passive: true });
+        return () => window.removeEventListener('scroll', update);
+    }, []);
     return (
         <div className="omkom-site" id="top">
             <Head title="Websites & software">
@@ -44,16 +53,77 @@ export default function Welcome() {
                 Skip to content
             </a>
             <div className="wrap">
-                <header className="band-dark">
-                    <a className="brand" href="#top" aria-label="OMKOM home">
-                        <img
-                            src="/omkom/brand/omkom-logo-horizontal-color-dark.svg"
-                            alt="OMKOM"
-                            width="171"
-                            height="45"
-                        />
-                    </a>
-                    <nav className="nav" aria-label="Main navigation">
+                <div className={`site-top${scrolled ? ' scrolled' : ''}`}>
+                    <header className="band-dark">
+                        <a
+                            className="brand"
+                            href="#top"
+                            aria-label="OMKOM home"
+                        >
+                            <img
+                                src={
+                                    isDark
+                                        ? '/omkom/brand/omkom-logo-horizontal-color-dark.svg'
+                                        : '/omkom/brand/omkom-logo-horizontal-color.svg'
+                                }
+                                alt="OMKOM"
+                                width="171"
+                                height="45"
+                            />
+                        </a>
+                        <nav className="nav" aria-label="Main navigation">
+                            <a
+                                href="#work"
+                                data-show="web"
+                                onClick={() => chooseCategory('web')}
+                            >
+                                Client work
+                            </a>
+                            <a
+                                href="#work"
+                                data-show="business"
+                                onClick={() => chooseCategory('business')}
+                            >
+                                Our software
+                            </a>
+                            <a href="#services">What we do</a>
+                            <a className="button" href={enquiryEmail}>
+                                Let’s talk <span aria-hidden="true">↗</span>
+                            </a>
+                        </nav>
+                        <button
+                            type="button"
+                            className="theme-toggle"
+                            onClick={() =>
+                                updateAppearance(isDark ? 'light' : 'dark')
+                            }
+                            aria-label={
+                                isDark
+                                    ? 'Switch to light mode'
+                                    : 'Switch to dark mode'
+                            }
+                            title={isDark ? 'Light mode' : 'Dark mode'}
+                        >
+                            {isDark ? (
+                                <Sun aria-hidden="true" />
+                            ) : (
+                                <Moon aria-hidden="true" />
+                            )}
+                        </button>
+                        <button
+                            className="menu-toggle"
+                            aria-controls="mobile-nav"
+                            onClick={toggleMenu}
+                            aria-expanded={menuOpen}
+                        >
+                            {menuOpen ? 'Close −' : 'Menu ＋'}
+                        </button>
+                    </header>
+                    <nav
+                        id="mobile-nav"
+                        aria-label="Mobile navigation"
+                        className={`band-dark${menuOpen ? ' open' : ''}`}
+                    >
                         <a
                             href="#work"
                             data-show="web"
@@ -68,83 +138,32 @@ export default function Welcome() {
                         >
                             Our software
                         </a>
-                        <a href="#services">What we do</a>
-                        <a className="button" href={enquiryEmail}>
-                            Let’s talk <span aria-hidden="true">↗</span>
+                        <a
+                            href="#services"
+                            onClick={() => {
+                                if (menuOpen) toggleMenu();
+                            }}
+                        >
+                            What we do
+                        </a>
+                        <a
+                            href="#process"
+                            onClick={() => {
+                                if (menuOpen) toggleMenu();
+                            }}
+                        >
+                            Our approach
+                        </a>
+                        <a
+                            href="#contact"
+                            onClick={() => {
+                                if (menuOpen) toggleMenu();
+                            }}
+                        >
+                            Let’s talk ↗
                         </a>
                     </nav>
-                    <button
-                        type="button"
-                        className="theme-toggle"
-                        onClick={() =>
-                            updateAppearance(isDark ? 'light' : 'dark')
-                        }
-                        aria-label={
-                            isDark
-                                ? 'Switch to light mode'
-                                : 'Switch to dark mode'
-                        }
-                        title={isDark ? 'Light mode' : 'Dark mode'}
-                    >
-                        {isDark ? (
-                            <Sun aria-hidden="true" />
-                        ) : (
-                            <Moon aria-hidden="true" />
-                        )}
-                    </button>
-                    <button
-                        className="menu-toggle"
-                        aria-controls="mobile-nav"
-                        onClick={toggleMenu}
-                        aria-expanded={menuOpen}
-                    >
-                        {menuOpen ? 'Close −' : 'Menu ＋'}
-                    </button>
-                </header>
-                <nav
-                    id="mobile-nav"
-                    aria-label="Mobile navigation"
-                    className={`band-dark${menuOpen ? ' open' : ''}`}
-                >
-                    <a
-                        href="#work"
-                        data-show="web"
-                        onClick={() => chooseCategory('web')}
-                    >
-                        Client work
-                    </a>
-                    <a
-                        href="#work"
-                        data-show="business"
-                        onClick={() => chooseCategory('business')}
-                    >
-                        Our software
-                    </a>
-                    <a
-                        href="#services"
-                        onClick={() => {
-                            if (menuOpen) toggleMenu();
-                        }}
-                    >
-                        What we do
-                    </a>
-                    <a
-                        href="#process"
-                        onClick={() => {
-                            if (menuOpen) toggleMenu();
-                        }}
-                    >
-                        Our approach
-                    </a>
-                    <a
-                        href="#contact"
-                        onClick={() => {
-                            if (menuOpen) toggleMenu();
-                        }}
-                    >
-                        Let’s talk ↗
-                    </a>
-                </nav>
+                </div>
                 <main id="main">
                     <section
                         className="hero band-dark"
