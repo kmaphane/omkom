@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { FormEvent, KeyboardEvent } from 'react';
+import type { KeyboardEvent } from 'react';
 import { projectKeys, projects } from '@/lib/portfolio';
 import type { Category, ProjectKey } from '@/lib/portfolio';
 
-export type PortfolioModal = 'project' | 'contact' | 'notes';
+export type PortfolioModal = 'project' | 'notes';
 
 export function usePortfolio() {
     const [category, setCategory] = useState<Category>('web');
     const [selectedProject, setSelectedProject] = useState<ProjectKey>('kwena');
     const [modal, setModal] = useState<PortfolioModal | null>(null);
     const [menuOpen, setMenuOpen] = useState(false);
-    const [emailDraft, setEmailDraft] = useState<string | null>(null);
     const [carousel, setCarousel] = useState({ index: 0, visible: 2 });
     const trackRef = useRef<HTMLDivElement>(null);
     const projectOrder = projectKeys.filter(
@@ -165,18 +164,6 @@ export function usePortfolio() {
         setModal((current) => (current === kind ? null : current));
     }
 
-    function submitEnquiry(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const values = new FormData(event.currentTarget);
-        const message = values.get('message') as string;
-        const person = values.get('person') as string;
-        const email = values.get('email') as string;
-        const body = `Hello OMKOM,\n\n${message}\n\nFrom: ${person}\nEmail: ${email}`;
-        setEmailDraft(
-            `mailto:kenna@omkom.co.bw?subject=${encodeURIComponent('OMKOM project enquiry')}&body=${encodeURIComponent(body)}`,
-        );
-    }
-
     return {
         category,
         chooseCategory,
@@ -186,7 +173,6 @@ export function usePortfolio() {
         projectPosition,
         modal,
         openProject,
-        openContact: () => setModal('contact'),
         openNotes: () => setModal('notes'),
         dismissDialog,
         stepProject,
@@ -198,7 +184,5 @@ export function usePortfolio() {
         serviceKeyDown,
         menuOpen,
         toggleMenu: () => setMenuOpen((open) => !open),
-        submitEnquiry,
-        emailDraft,
     };
 }

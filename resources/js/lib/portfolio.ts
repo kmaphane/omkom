@@ -195,3 +195,5 @@ export const projects = {
 export type ProjectKey = keyof typeof projects;
 export const projectKeys = Object.keys(projects) as ProjectKey[];
 export const pad = (value: number) => String(value).padStart(2, '0');
+
+export const enquiryEmail = `mailto:kenna@omkom.co.bw?subject=${encodeURIComponent('OMKOM project enquiry')}`;

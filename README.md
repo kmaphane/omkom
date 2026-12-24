@@ -35,9 +35,9 @@ The initial CI failure was a PHP platform mismatch: the locked Symfony 8.2 packa
 
 - `welcome.tsx` owns the landing markup. Its styles are scoped under `.omkom-site` in `resources/css/omkom.css`, keeping the starter's authenticated screens independent.
 - `lib/portfolio.ts` owns the reviewed project descriptions, categories, links and disclosure text. `ProjectPreview` shares client screenshots and clearly labelled concept artwork between cards and modal details.
-- `usePortfolio` owns service selection, responsive carousel position, project navigation, menu state and email draft preparation. Desktop presents two client websites next to an aligned service panel; narrow layouts use horizontal tabs and a one-card carousel.
-- `PortfolioDialog` connects React state to native modal dialogs, preserving browser focus containment and Escape dismissal. Project details, enquiry and review notes remain separate dialogs.
-- The enquiry form validates name, email and message in the browser, then prepares an encoded `mailto:` draft. **It does not send or store enquiries.** No new backend writes, migrations, production credentials or external form services were introduced.
+- `usePortfolio` owns service selection, responsive carousel position, project navigation and menu state. Desktop presents two client websites next to an aligned service panel; narrow layouts use horizontal tabs and a one-card carousel.
+- `PortfolioDialog` connects React state to native modal dialogs, preserving browser focus containment and Escape dismissal. Project details and review notes are separate dialogs.
+- Contact buttons (`enquiryEmail` in `lib/portfolio.ts`) open the visitor's email app with a new message to kenna@omkom.co.bw. **The site does not send or store enquiries.** No backend writes, migrations, production credentials or external form services were introduced.
 
 Architecture: reviewed — the static prototype is now an Inertia home page with local React state and public assets. Existing authentication and dashboard boundaries are retained. No reusable engineering-framework policy change was introduced.
 
@@ -53,4 +53,4 @@ Company/product context came from the accessible OMKOM brief, Botswana Civics an
 
 The architectural photograph is Unsplash stock (`photo-1486406146926-c627a92ad1ab`), not OMKOM premises. The additional retained studio image is stock (`photo-1522071820081-009f0129c71c`). Original team/product photography, client endorsements and original designer vector masters were not supplied.
 
-Public contact details came from the owner's OMKOM letterhead. Confirm them, the proposed services/process copy, client permissions and product imagery before production. A real enquiry backend, production metadata/social image URLs, privacy/legal content, hosting and monitoring remain separate launch decisions. Nothing in this integration pushes, deploys or changes DNS.
+Public contact details came from the owner's OMKOM letterhead. Confirm them, the proposed services/process copy, client permissions and product imagery before production. Production metadata/social image URLs, privacy/legal content, hosting and monitoring remain separate launch decisions. Nothing in this integration pushes, deploys or changes DNS.

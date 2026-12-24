@@ -2,7 +2,7 @@ import { Head } from '@inertiajs/react';
 import { PortfolioDialog } from '@/components/portfolio-dialog';
 import { ProjectPreview } from '@/components/project-preview';
 import { usePortfolio } from '@/hooks/use-portfolio';
-import { categories, pad } from '@/lib/portfolio';
+import { categories, enquiryEmail, pad } from '@/lib/portfolio';
 import '../../css/omkom.css';
 export default function Welcome() {
     const {
@@ -14,7 +14,6 @@ export default function Welcome() {
         projectPosition,
         modal,
         openProject,
-        openContact,
         openNotes,
         dismissDialog,
         stepProject,
@@ -26,8 +25,6 @@ export default function Welcome() {
         serviceKeyDown,
         menuOpen,
         toggleMenu,
-        submitEnquiry,
-        emailDraft,
     } = usePortfolio();
     return (
         <div className="omkom-site" id="top">
@@ -76,13 +73,9 @@ export default function Welcome() {
                             Our software
                         </a>
                         <a href="#services">What we do</a>
-                        <button
-                            className="button"
-                            data-contact
-                            onClick={openContact}
-                        >
+                        <a className="button" href={enquiryEmail}>
                             Let’s talk <span aria-hidden="true">↗</span>
-                        </button>
+                        </a>
                     </nav>
                     <button
                         className="menu-toggle"
@@ -972,14 +965,10 @@ export default function Welcome() {
                                 forward.
                             </p>
                         </div>
-                        <button
-                            className="button"
-                            data-contact
-                            onClick={openContact}
-                        >
+                        <a className="button" href={enquiryEmail}>
                             Start a conversation{' '}
                             <span aria-hidden="true">↗</span>
-                        </button>
+                        </a>
                     </section>
                 </main>
                 <footer className="band-dark">
@@ -1110,14 +1099,13 @@ export default function Welcome() {
                                 >
                                     Visit site <span aria-hidden="true">↗</span>
                                 </a>
-                                <button
+                                <a
                                     className="button outline"
-                                    data-contact
-                                    onClick={openContact}
+                                    href={enquiryEmail}
                                 >
                                     Start a project{' '}
                                     <span aria-hidden="true">↗</span>
-                                </button>
+                                </a>
                             </div>
                             <div
                                 className="detail-nav"
@@ -1150,84 +1138,6 @@ export default function Welcome() {
                         </div>
                     </div>
                 </div>
-            </PortfolioDialog>
-            <PortfolioDialog
-                id="contact-dialog"
-                aria-labelledby="contact-title-modal"
-                kind="contact"
-                modal={modal}
-                onDismiss={() => dismissDialog('contact')}
-            >
-                <div className="dialog-top">
-                    <span className="eyebrow">Let’s make a connection</span>
-                    <button
-                        className="close-dialog"
-                        aria-label="Close project enquiry"
-                        onClick={() => dismissDialog('contact')}
-                    >
-                        ×
-                    </button>
-                </div>
-                <h2 id="contact-title-modal">
-                    What are you
-                    <br />
-                    thinking about?
-                </h2>
-                <p>A little context is a good place to start.</p>
-                <form id="enquiry-form" onSubmit={submitEnquiry}>
-                    <div className="form-row">
-                        <div>
-                            <label htmlFor="person">Your name *</label>
-                            <input
-                                id="person"
-                                name="person"
-                                autoComplete="name"
-                                required
-                                maxLength={100}
-                                placeholder="Your name"
-                            />
-                        </div>
-                        <div>
-                            <label htmlFor="email">Email address *</label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                autoComplete="email"
-                                required
-                                maxLength={200}
-                                placeholder="you@company.com"
-                            />
-                        </div>
-                    </div>
-                    <div className="message-field">
-                        <label htmlFor="message">Your idea *</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            required
-                            maxLength={3000}
-                            placeholder="Tell us about the challenge you’re looking to solve."
-                        ></textarea>
-                    </div>
-                    <div className="form-actions">
-                        <small>
-                            No information is stored or sent here. This prepares
-                            a draft in your email app.
-                        </small>
-                        <button type="submit" className="button">
-                            Prepare email <span aria-hidden="true">↗</span>
-                        </button>
-                    </div>
-                    <p id="email-ready" role="status" hidden={!emailDraft}>
-                        Your draft is ready.{' '}
-                        <a id="email-draft" href={emailDraft ?? undefined}>
-                            Open it in your email app ↗
-                        </a>
-                        <br />
-                        Nothing has been sent by this website.
-                    </p>
-                </form>
             </PortfolioDialog>
             <PortfolioDialog
                 id="notes-dialog"
@@ -1302,14 +1212,14 @@ export default function Welcome() {
                     </li>
                     <li>
                         Contact details come from the owner’s OMKOM letterhead;
-                        publication suitability still needs confirmation. The
-                        enquiry form only prepares a mailto draft.
+                        publication suitability still needs confirmation.
+                        Contact buttons open a new email to kenna@omkom.co.bw.
                     </li>
                     <li>
                         Integrated into the existing Laravel, Inertia and React
                         application. Authentication and dashboard routes remain
-                        intact. The contact form still only prepares an email
-                        draft; it does not send or store enquiries. This review
+                        intact. Contact buttons open the visitor’s email app;
+                        the site does not send or store enquiries. This review
                         preview is not a production deployment.
                     </li>
                 </ul>
