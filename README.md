@@ -1,0 +1,56 @@
+# OMKOM website
+
+The reviewed mixed light/dark portfolio, integrated into the existing Laravel 13 / Inertia 3 / React 19 starter. The home route renders `resources/js/pages/welcome.tsx`; authentication, settings and dashboard routes remain unchanged.
+
+## Run locally
+
+Requirements: PHP 8.4.1 or newer with SQLite, XML, mbstring, curl, ZIP, intl and bcmath; Composer 2; Node 22 (the CI runtime) and npm. Install the locked dependencies rather than upgrading major versions.
+
+```sh
+composer install
+npm ci
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+npm run build
+php artisan serve
+```
+
+Copy `.env.example` only when `.env` does not already exist. For active frontend development use the starter's `composer dev`. No seeded account or authentication bypass is provided.
+
+In an Amp orb, the executable `.agents/setup` prepares dependencies and builds assets without replacing existing environment settings or application keys. `amp orb services ensure` starts the supervised Laravel review service, verifies `/up`, and prints its HTTPS portal. The service sets `APP_URL` and `ASSET_URL` to that portal so built assets use HTTPS. This is a review environment, not production hosting.
+
+## Checks
+
+```sh
+composer validate --no-check-publish
+npm run build
+composer ci:check
+```
+
+The initial CI failure was a PHP platform mismatch: the locked Symfony 8.2 packages require at least PHP 8.4.1, but the workflow selected PHP 8.3. The workflow now uses 8.4, the declared minimum matches the lock, and no dependency versions were upgraded.
+
+## Page structure and interactions
+
+- `welcome.tsx` owns the landing markup. Its styles are scoped under `.omkom-site` in `resources/css/omkom.css`, keeping the starter's authenticated screens independent.
+- `lib/portfolio.ts` owns the reviewed project descriptions, categories, links and disclosure text. `ProjectPreview` shares client screenshots and clearly labelled concept artwork between cards and modal details.
+- `usePortfolio` owns service selection, responsive carousel position, project navigation, menu state and email draft preparation. Desktop presents two client websites next to an aligned service panel; narrow layouts use horizontal tabs and a one-card carousel.
+- `PortfolioDialog` connects React state to native modal dialogs, preserving browser focus containment and Escape dismissal. Project details, enquiry and review notes remain separate dialogs.
+- The enquiry form validates name, email and message in the browser, then prepares an encoded `mailto:` draft. **It does not send or store enquiries.** No new backend writes, migrations, production credentials or external form services were introduced.
+
+Architecture: reviewed — the static prototype is now an Inertia home page with local React state and public assets. Existing authentication and dashboard boundaries are retained. No reusable engineering-framework policy change was introduced.
+
+## Assets, provenance and launch boundaries
+
+`public/omkom/brand` contains the owner-supplied vector exports and palette. The pack describes these as traced/reconstructed exports, not original designer masters. The original owner-supplied PNG is retained at `public/omkom/assets/omkom-logo-original.png` (SHA-256 `ac097b7b75a79acd0ec3f026ab2f7baa7cdd8a66dfd696254b82ecd0215a4aa0`).
+
+The header/footer's `omkom-logo-horizontal-color-dark.svg` is a disclosed derived export: only the ink fill changes to white; the supplied cyan/orange paths and proportions are unchanged. It has no background plate. Root `favicon.svg` and the multi-resolution ICO use the original cyan/orange symbol with transparent padding, without a cream square. The Apple touch icon remains the supplied platform asset.
+
+Client homepage captures were taken on 1 December 2026 from the owner-confirmed live sites: kwenasafaris.com, leafgoldtravel.com, roroil.com and trekbondbw.com. Content and photographs belong to their clients; approve public portfolio use before launch. Kwena, Leafgold and Trek-Bond build details came from their accessible project threads; ROR Oil has no verified stack claims.
+
+Company/product context came from the accessible OMKOM brief, Botswana Civics and current TillKom decisions. TillKom supersedes the earlier Kompos name; planned wallet integrations are not represented as live. Product visuals and the schematic map are **illustrative concepts**, not actual product screenshots or authoritative boundaries. Public product-launch status and commercial outcomes are not asserted.
+
+The architectural photograph is Unsplash stock (`photo-1486406146926-c627a92ad1ab`), not OMKOM premises. The additional retained studio image is stock (`photo-1522071820081-009f0129c71c`). Original team/product photography, client endorsements and original designer vector masters were not supplied.
+
+Public contact details came from the owner's OMKOM letterhead. Confirm them, the proposed services/process copy, client permissions and product imagery before production. A real enquiry backend, production metadata/social image URLs, privacy/legal content, hosting and monitoring remain separate launch decisions. Nothing in this integration pushes, deploys or changes DNS.

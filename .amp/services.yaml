@@ -1,0 +1,11 @@
+services:
+    omkom-laravel:
+        command: >-
+            APP_URL="$PUBLIC_URL" ASSET_URL="$PUBLIC_URL"
+            php artisan serve --host=0.0.0.0 --port="$PORT"
+        port: 8000
+        health: /up
+        portal:
+            url: /
+            title: OMKOM · Laravel review
+            description: Mixed light/dark portfolio, client websites and software explorer. Review only; enquiries prepare email drafts.
