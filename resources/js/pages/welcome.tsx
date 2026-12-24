@@ -1,6 +1,8 @@
 import { Head } from '@inertiajs/react';
+import { Moon, Sun } from 'lucide-react';
 import { PortfolioDialog } from '@/components/portfolio-dialog';
 import { ProjectPreview } from '@/components/project-preview';
+import { useAppearance } from '@/hooks/use-appearance';
 import { usePortfolio } from '@/hooks/use-portfolio';
 import { categories, enquiryEmail, pad } from '@/lib/portfolio';
 import '../../css/omkom.css';
@@ -26,6 +28,8 @@ export default function Welcome() {
         menuOpen,
         toggleMenu,
     } = usePortfolio();
+    const { resolvedAppearance, updateAppearance } = useAppearance();
+    const isDark = resolvedAppearance === 'dark';
     return (
         <div className="omkom-site" id="top">
             <Head title="Websites & software">
@@ -39,14 +43,6 @@ export default function Welcome() {
             <a className="skip" href="#main">
                 Skip to content
             </a>
-            <div className="review-strip">
-                <div className="wrap">
-                    <span>Design exploration · Light &amp; dark</span>
-                    <span className="compare">
-                        Laravel review · Not a production deployment
-                    </span>
-                </div>
-            </div>
             <div className="wrap">
                 <header className="band-dark">
                     <a className="brand" href="#top" aria-label="OMKOM home">
@@ -77,6 +73,25 @@ export default function Welcome() {
                             Let’s talk <span aria-hidden="true">↗</span>
                         </a>
                     </nav>
+                    <button
+                        type="button"
+                        className="theme-toggle"
+                        onClick={() =>
+                            updateAppearance(isDark ? 'light' : 'dark')
+                        }
+                        aria-label={
+                            isDark
+                                ? 'Switch to light mode'
+                                : 'Switch to dark mode'
+                        }
+                        title={isDark ? 'Light mode' : 'Dark mode'}
+                    >
+                        {isDark ? (
+                            <Sun aria-hidden="true" />
+                        ) : (
+                            <Moon aria-hidden="true" />
+                        )}
+                    </button>
                     <button
                         className="menu-toggle"
                         aria-controls="mobile-nav"

@@ -36,6 +36,7 @@ The initial CI failure was a PHP platform mismatch: the locked Symfony 8.2 packa
 - `welcome.tsx` owns the landing markup. Its styles are scoped under `.omkom-site` in `resources/css/omkom.css`, keeping the starter's authenticated screens independent.
 - `lib/portfolio.ts` owns the reviewed project descriptions, categories, links and disclosure text. `ProjectPreview` shares client screenshots and clearly labelled concept artwork between cards and modal details.
 - `usePortfolio` owns service selection, responsive carousel position, project navigation and menu state. Desktop presents two client websites next to an aligned service panel; narrow layouts use horizontal tabs and a one-card carousel.
+- The header's sun/moon button toggles dark mode through the starter's `useAppearance` hook (saved per visitor, defaulting to the system preference). Dark mode keeps the dark bands and inverts the light sections and dialogs; project artwork keeps its colours.
 - `PortfolioDialog` connects React state to native modal dialogs, preserving browser focus containment and Escape dismissal. Project details and review notes are separate dialogs.
 - Contact buttons (`enquiryEmail` in `lib/portfolio.ts`) open the visitor's email app with a new message to kenna@omkom.co.bw. **The site does not send or store enquiries.** No backend writes, migrations, production credentials or external form services were introduced.
 
