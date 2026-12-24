@@ -1,23 +1,21 @@
 # OMKOM website
 
-The reviewed mixed light/dark portfolio, integrated into the existing Laravel 13 / Inertia 3 / React 19 starter. The home route renders `resources/js/pages/welcome.tsx`; authentication, settings and dashboard routes remain unchanged.
+The reviewed mixed light/dark portfolio, built on Laravel 13, Inertia 3 and React 19. The only page is the home route, `resources/js/pages/welcome.tsx`. The site has **no database and no user accounts**: the starter kit's login, registration, settings and dashboard (Fortify) were removed. Sessions use cookies, the cache is in memory and queues run synchronously.
 
 ## Run locally
 
-Requirements: PHP 8.4.1 or newer with SQLite, XML, mbstring, curl, ZIP, intl and bcmath; Composer 2; Node 22 (the CI runtime) and npm. Install the locked dependencies rather than upgrading major versions.
+Requirements: PHP 8.4.1 or newer with XML, mbstring, curl, ZIP, intl and bcmath; Composer 2; Node 22 (the CI runtime) and npm. Install the locked dependencies rather than upgrading major versions.
 
 ```sh
 composer install
 npm ci
 cp .env.example .env
 php artisan key:generate
-touch database/database.sqlite
-php artisan migrate
 npm run build
 php artisan serve
 ```
 
-Copy `.env.example` only when `.env` does not already exist. For active frontend development use the starter's `composer dev`. No seeded account or authentication bypass is provided.
+Copy `.env.example` only when `.env` does not already exist. For active frontend development use the starter's `composer dev`.
 
 In an Amp orb, the executable `.agents/setup` prepares dependencies and builds assets without replacing existing environment settings or application keys. `amp orb services ensure` starts the supervised Laravel review service, verifies `/up`, and prints its HTTPS portal. The service sets `APP_URL` and `ASSET_URL` to that portal so built assets use HTTPS. This is a review environment, not production hosting.
 
@@ -33,14 +31,14 @@ The initial CI failure was a PHP platform mismatch: the locked Symfony 8.2 packa
 
 ## Page structure and interactions
 
-- `welcome.tsx` owns the landing markup. Its styles are scoped under `.omkom-site` in `resources/css/omkom.css`, keeping the starter's authenticated screens independent.
+- `welcome.tsx` owns the landing markup. Its styles are scoped under `.omkom-site` in `resources/css/omkom.css` so the shared Tailwind base styles do not leak into it.
 - `lib/portfolio.ts` owns the reviewed project descriptions, categories, links and disclosure text. `ProjectPreview` shares client screenshots and clearly labelled concept artwork between cards and modal details.
 - `usePortfolio` owns service selection, responsive carousel position, project navigation and menu state. Desktop presents two client websites next to an aligned service panel; narrow layouts use horizontal tabs and a one-card carousel.
 - The header's sun/moon button toggles dark mode through the starter's `useAppearance` hook (saved per visitor, defaulting to the system preference). Dark mode keeps the dark bands and inverts the light sections and dialogs; project artwork keeps its colours. The header and hero switch between cream (with the original colour logo) and ink (with the white-lettered logo), over a faint watermark of the OMKOM symbol. The header and phone menu sit in a sticky top bar that compacts after scrolling.
-- `PortfolioDialog` connects React state to native modal dialogs, preserving browser focus containment and Escape dismissal. Project details and review notes are separate dialogs.
+- `PortfolioDialog` connects React state to native modal dialogs, preserving browser focus containment and Escape dismissal. Project details open in a dialog.
 - Contact buttons (`enquiryEmail` in `lib/portfolio.ts`) open the visitor's email app with a new message to kenna@omkom.co.bw. **The site does not send or store enquiries.** No backend writes, migrations, production credentials or external form services were introduced.
 
-Architecture: reviewed — the static prototype is now an Inertia home page with local React state and public assets. Existing authentication and dashboard boundaries are retained. No reusable engineering-framework policy change was introduced.
+Architecture: reviewed — the static prototype is now an Inertia home page with local React state and public assets. There is no authentication or persistence layer. No reusable engineering-framework policy change was introduced.
 
 ## Assets, provenance and launch boundaries
 
