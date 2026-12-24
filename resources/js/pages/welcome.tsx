@@ -17,7 +17,6 @@ export default function Welcome() {
         projectPosition,
         modal,
         openProject,
-        openNotes,
         dismissDialog,
         stepProject,
         projectKeyDown,
@@ -1030,19 +1029,6 @@ export default function Welcome() {
                         <small>© 2026 OMKOM · Maun, Botswana</small>
                     </div>
                 </footer>
-                <aside className="disclosure band-dark">
-                    <p>
-                        Design exploration · Client screenshots are from live
-                        sites; portfolio use still needs each client’s approval.
-                        Software visuals are illustrative. Photography is stock,
-                        not OMKOM premises. Services, process and positioning
-                        are proposed wording for review. No client statistics or
-                        testimonials are asserted.
-                    </p>
-                    <button id="notes-open" onClick={openNotes}>
-                        About this prototype ↗
-                    </button>
-                </aside>
             </div>
             <PortfolioDialog
                 id="project-dialog"
@@ -1172,91 +1158,6 @@ export default function Welcome() {
                         </div>
                     </div>
                 </div>
-            </PortfolioDialog>
-            <PortfolioDialog
-                id="notes-dialog"
-                aria-labelledby="notes-title"
-                kind="notes"
-                modal={modal}
-                onDismiss={() => dismissDialog('notes')}
-            >
-                <div className="dialog-top">
-                    <span className="eyebrow">Design exploration</span>
-                    <button
-                        className="close-dialog"
-                        aria-label="Close prototype notes"
-                        onClick={() => dismissDialog('notes')}
-                    >
-                        ×
-                    </button>
-                </div>
-                <h2 id="notes-title">
-                    Light. Dark.
-                    <br />
-                    One connected experience.
-                </h2>
-                <p>
-                    The reviewed mixed design, now running as a React/Inertia
-                    page in the OMKOM Laravel application. Dark hero and closing
-                    sections frame a light, interactive portfolio.
-                </p>
-                <ul>
-                    <li>
-                        Transparent header and footer vectors preserve the
-                        supplied cyan/orange artwork, with the ink lettering
-                        changed to white for dark surfaces. This derived export
-                        is disclosed, not an original designer master. The
-                        browser favicon has no background; its cyan/orange paths
-                        are unchanged.
-                    </li>
-                    <li>
-                        Client project details come from the Kwena Safaris,
-                        Leafgold Travel and Trek-Bond threads and from each live
-                        site. No build notes were found for ROR Oil Solutions,
-                        so its card describes only what its live site shows.
-                    </li>
-                    <li>
-                        Client websites: Kwena Safaris, Leafgold Travel, ROR Oil
-                        Solutions and Trek-Bond, confirmed by the owner as OMKOM
-                        client work and checked live on 1 December 2026.
-                        Screenshots are their home pages; photography belongs to
-                        each client. Confirm each client is happy to be listed
-                        before launch.
-                    </li>
-                    <li>
-                        Company context comes from the OMKOM company brief,
-                        Botswana Civics and the latest TillKom decisions.
-                        TillKom supersedes the earlier Kompos name.
-                    </li>
-                    <li>
-                        Project interfaces and the map are illustrative
-                        concepts, not actual product screenshots or
-                        authoritative geography. Public launch status is not
-                        asserted.
-                    </li>
-                    <li>
-                        The architectural image is Unsplash stock photography,
-                        not OMKOM premises or project photography.
-                    </li>
-                    <li>
-                        Service descriptions, principles and the five-step
-                        process are proposed website copy for owner review. No
-                        client counts, years of experience or testimonials have
-                        been invented.
-                    </li>
-                    <li>
-                        Contact details come from the owner’s OMKOM letterhead;
-                        publication suitability still needs confirmation.
-                        Contact buttons open a new email to kenna@omkom.co.bw.
-                    </li>
-                    <li>
-                        Integrated into the existing Laravel, Inertia and React
-                        application. Authentication and dashboard routes remain
-                        intact. Contact buttons open the visitor’s email app;
-                        the site does not send or store enquiries. This review
-                        preview is not a production deployment.
-                    </li>
-                </ul>
             </PortfolioDialog>
         </div>
     );

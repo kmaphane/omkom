@@ -3,7 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { projectKeys, projects } from '@/lib/portfolio';
 import type { Category, ProjectKey } from '@/lib/portfolio';
 
-export type PortfolioModal = 'project' | 'notes';
+export type PortfolioModal = 'project';
 
 export function usePortfolio() {
     const [category, setCategory] = useState<Category>('web');
@@ -173,7 +173,6 @@ export function usePortfolio() {
         projectPosition,
         modal,
         openProject,
-        openNotes: () => setModal('notes'),
         dismissDialog,
         stepProject,
         projectKeyDown,
