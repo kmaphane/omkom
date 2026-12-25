@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { OmkomLogo } from '@/components/omkom-logo';
 import { PortfolioDialog } from '@/components/portfolio-dialog';
 import { ProjectPreview } from '@/components/project-preview';
 import { useAppearance } from '@/hooks/use-appearance';
@@ -59,15 +60,13 @@ export default function Welcome() {
                             href="#top"
                             aria-label="OMKOM home"
                         >
-                            <img
+                            <OmkomLogo
+                                drawOn="load"
                                 src={
                                     isDark
                                         ? '/omkom/brand/omkom-logo-horizontal-color-dark.svg'
                                         : '/omkom/brand/omkom-logo-horizontal-color.svg'
                                 }
-                                alt="OMKOM"
-                                width="171"
-                                height="45"
                             />
                         </a>
                         <nav className="nav" aria-label="Main navigation">
@@ -1008,11 +1007,9 @@ export default function Welcome() {
                 <footer className="band-dark">
                     <div className="footer-brand">
                         <a href="#top" aria-label="OMKOM home">
-                            <img
+                            <OmkomLogo
+                                drawOn="view"
                                 src="/omkom/brand/omkom-logo-horizontal-color-dark.svg"
-                                alt="OMKOM"
-                                width="171"
-                                height="45"
                             />
                         </a>
                         <p>
