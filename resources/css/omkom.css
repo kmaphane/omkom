@@ -2401,3 +2401,13 @@ html:not(.dark) .omkom-site .focus-strip {
         grid-template-columns: 1fr;
     }
 }
+/* Hero headline: about a fifth smaller than the base display size, and on
+   phones sized so "development." fits on one line. */
+.omkom-site .hero h1 {
+    font-size: clamp(52px, 6.4vw, 90px);
+}
+@media (max-width: 600px) {
+    .omkom-site .hero h1 {
+        font-size: min(50px, calc((100vw - 48px) / 8.6));
+    }
+}

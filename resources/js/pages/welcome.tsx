@@ -73,17 +73,17 @@ export default function Welcome() {
                         <nav className="nav" aria-label="Main navigation">
                             <a
                                 href="#work"
-                                data-show="web"
-                                onClick={() => chooseCategory('web')}
-                            >
-                                Client work
-                            </a>
-                            <a
-                                href="#work"
                                 data-show="business"
                                 onClick={() => chooseCategory('business')}
                             >
                                 Our software
+                            </a>
+                            <a
+                                href="#work"
+                                data-show="web"
+                                onClick={() => chooseCategory('web')}
+                            >
+                                Client work
                             </a>
                             <a href="#services">What we do</a>
                             <a className="button" href={enquiryEmail}>
@@ -125,17 +125,17 @@ export default function Welcome() {
                     >
                         <a
                             href="#work"
-                            data-show="web"
-                            onClick={() => chooseCategory('web')}
-                        >
-                            Client work
-                        </a>
-                        <a
-                            href="#work"
                             data-show="business"
                             onClick={() => chooseCategory('business')}
                         >
                             Our software
+                        </a>
+                        <a
+                            href="#work"
+                            data-show="web"
+                            onClick={() => chooseCategory('web')}
+                        >
+                            Client work
                         </a>
                         <a
                             href="#services"
@@ -173,7 +173,7 @@ export default function Welcome() {
                                 Software &amp; solutions · Maun, Botswana
                             </p>
                             <h1 id="hero-title">
-                                Good ideas.
+                                Product development.
                                 <br />
                                 Software &amp;
                                 <br />
@@ -205,7 +205,7 @@ export default function Welcome() {
                                 fetchPriority="high"
                             />
                             <div className="photo-label">
-                                Good ideas,
+                                Products,
                                 <br />
                                 built together.
                                 <small>
@@ -218,30 +218,6 @@ export default function Welcome() {
                         className="focus-strip"
                         aria-label="Our areas of focus"
                     >
-                        <div className="focus-item">
-                            <svg
-                                className="line-icon"
-                                viewBox="0 0 32 32"
-                                aria-hidden="true"
-                            >
-                                <rect
-                                    x="4"
-                                    y="5"
-                                    width="24"
-                                    height="20"
-                                    rx="1"
-                                ></rect>
-                                <path d="M4 10h24M8 7.5h1M11 7.5h1M8 15h9M8 19h6"></path>
-                            </svg>
-                            <div>
-                                <strong>Client websites</strong>
-                                <span>
-                                    Designed, built
-                                    <br />
-                                    and live online
-                                </span>
-                            </div>
-                        </div>
                         <div className="focus-item">
                             <svg
                                 className="line-icon"
@@ -283,6 +259,30 @@ export default function Welcome() {
                                     Public information
                                     <br />
                                     and shared stories
+                                </span>
+                            </div>
+                        </div>
+                        <div className="focus-item">
+                            <svg
+                                className="line-icon"
+                                viewBox="0 0 32 32"
+                                aria-hidden="true"
+                            >
+                                <rect
+                                    x="4"
+                                    y="5"
+                                    width="24"
+                                    height="20"
+                                    rx="1"
+                                ></rect>
+                                <path d="M4 10h24M8 7.5h1M11 7.5h1M8 15h9M8 19h6"></path>
+                            </svg>
+                            <div>
+                                <strong>Client websites</strong>
+                                <span>
+                                    Designed, built
+                                    <br />
+                                    and live online
                                 </span>
                             </div>
                         </div>
@@ -706,48 +706,6 @@ export default function Welcome() {
                                 <button
                                     className="service-link"
                                     role="tab"
-                                    data-cat="web"
-                                    aria-controls="work"
-                                    onClick={() => chooseCategory('web')}
-                                    tabIndex={category === 'web' ? 0 : -1}
-                                    aria-selected={category === 'web'}
-                                >
-                                    <span className="service-icon">
-                                        <svg
-                                            className="line-icon"
-                                            viewBox="0 0 32 32"
-                                            aria-hidden="true"
-                                        >
-                                            <rect
-                                                x="4"
-                                                y="5"
-                                                width="24"
-                                                height="20"
-                                                rx="1"
-                                            ></rect>
-                                            <path d="M4 10h24M8 15h9M8 19h6"></path>
-                                        </svg>
-                                    </span>
-                                    <span className="service-text">
-                                        <span className="service-name">
-                                            Website design &amp; build
-                                            <small>4 sites</small>
-                                        </span>
-                                        <span className="service-desc">
-                                            Custom websites for businesses, from
-                                            first design to a live domain.
-                                        </span>
-                                    </span>
-                                    <span
-                                        className="service-arrow"
-                                        aria-hidden="true"
-                                    >
-                                        →
-                                    </span>
-                                </button>
-                                <button
-                                    className="service-link"
-                                    role="tab"
                                     data-cat="business"
                                     aria-controls="work"
                                     onClick={() => chooseCategory('business')}
@@ -858,6 +816,48 @@ export default function Welcome() {
                                         <span className="service-desc">
                                             Private digital spaces for
                                             connections, memories and stories.
+                                        </span>
+                                    </span>
+                                    <span
+                                        className="service-arrow"
+                                        aria-hidden="true"
+                                    >
+                                        →
+                                    </span>
+                                </button>
+                                <button
+                                    className="service-link"
+                                    role="tab"
+                                    data-cat="web"
+                                    aria-controls="work"
+                                    onClick={() => chooseCategory('web')}
+                                    tabIndex={category === 'web' ? 0 : -1}
+                                    aria-selected={category === 'web'}
+                                >
+                                    <span className="service-icon">
+                                        <svg
+                                            className="line-icon"
+                                            viewBox="0 0 32 32"
+                                            aria-hidden="true"
+                                        >
+                                            <rect
+                                                x="4"
+                                                y="5"
+                                                width="24"
+                                                height="20"
+                                                rx="1"
+                                            ></rect>
+                                            <path d="M4 10h24M8 15h9M8 19h6"></path>
+                                        </svg>
+                                    </span>
+                                    <span className="service-text">
+                                        <span className="service-name">
+                                            Website design &amp; build
+                                            <small>4 sites</small>
+                                        </span>
+                                        <span className="service-desc">
+                                            Custom websites for businesses, from
+                                            first design to a live domain.
                                         </span>
                                     </span>
                                     <span
