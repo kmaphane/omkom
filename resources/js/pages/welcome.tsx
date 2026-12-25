@@ -40,7 +40,7 @@ export default function Welcome() {
     }, []);
     return (
         <div className="omkom-site" id="top">
-            <Head title="Websites & software">
+            <Head title="Software & solutions">
                 <meta
                     name="description"
                     content="OMKOM designs and builds websites for businesses and develops its own software for operations, public information and communities."
@@ -170,19 +170,20 @@ export default function Welcome() {
                     >
                         <div>
                             <p className="eyebrow">
-                                Web design &amp; software · Maun, Botswana
+                                Software &amp; solutions · Maun, Botswana
                             </p>
                             <h1 id="hero-title">
                                 Good ideas.
                                 <br />
-                                Websites &amp;
+                                Software &amp;
                                 <br />
-                                <em>software.</em>
+                                <em>solutions.</em>
                             </h1>
                             <p className="hero-description">
-                                We’re OMKOM. We design and build websites for
-                                businesses, and develop our own software for
-                                operations, public information and communities.
+                                We’re OMKOM. We build software and digital
+                                solutions for business operations, public
+                                information and communities, and design websites
+                                for the businesses we work with.
                             </p>
                             <div className="hero-actions">
                                 <a className="button" href="#work">
@@ -197,18 +198,18 @@ export default function Welcome() {
                         </div>
                         <div className="hero-photo">
                             <img
-                                src="/omkom/assets/architecture.jpg"
-                                alt="Architectural lines seen from below"
+                                src="/omkom/assets/team-laptop.jpg"
+                                alt="Three colleagues sharing ideas around a laptop"
                                 width="1800"
                                 height="1200"
                                 fetchPriority="high"
                             />
                             <div className="photo-label">
-                                Connected by purpose.
+                                Good ideas,
                                 <br />
-                                Empowered by intelligence.
+                                built together.
                                 <small>
-                                    Architecture study · Stock photography
+                                    Stock photography · Ninthgrid, Pexels
                                 </small>
                             </div>
                         </div>
