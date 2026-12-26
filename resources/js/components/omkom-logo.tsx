@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
 
 // The symbol from the brand logo files (viewBox "9 7 171 45"), split into
 // its five bars so they can draw in one after another, as the OMKOM logo
@@ -15,7 +16,7 @@ const BARS = [
  * The brand logo image with its symbol drawn over it as animated bars. The
  * image's own symbol is masked out, so at rest it looks exactly like the
  * logo file. `drawOn="load"` draws on mount; `"view"` waits until the logo
- * scrolls into view.
+ * scrolls into view. Hovering with a mouse draws it in again.
  */
 export function OmkomLogo({
     src,
@@ -26,6 +27,17 @@ export function OmkomLogo({
 }) {
     const ref = useRef<HTMLSpanElement>(null);
     const [drawn, setDrawn] = useState(drawOn === 'load');
+    // Bumping this remounts the bars, which restarts their animation.
+    const [replay, setReplay] = useState(0);
+    const replayedAt = useRef(0);
+
+    function replayOnHover(event: PointerEvent<HTMLSpanElement>) {
+        if (!drawn || event.pointerType !== 'mouse') return;
+        // Let a draw finish (about 1.1s) before starting another.
+        if (event.timeStamp - replayedAt.current < 1100) return;
+        replayedAt.current = event.timeStamp;
+        setReplay((count) => count + 1);
+    }
 
     useEffect(() => {
         if (drawn || !ref.current) return;
@@ -46,10 +58,11 @@ export function OmkomLogo({
         <span
             ref={ref}
             className={`omkom-logo ${drawn ? 'is-drawing' : 'is-waiting'}`}
+            onPointerEnter={replayOnHover}
         >
             <img src={src} alt="OMKOM" width="171" height="45" />
             <svg viewBox="9 7 171 45" aria-hidden="true">
-                <g transform="translate(14 11) scale(.37)">
+                <g key={replay} transform="translate(14 11) scale(.37)">
                     {BARS.map((bar, index) => (
                         <rect
                             key={index}
