@@ -21,17 +21,17 @@ export const categories = {
     business: {
         title: 'Business software',
         intro: 'Our own software for selling, stock, staff and everyday business operations.',
-        note: 'OMKOM’s own product. Artwork is illustrative, not a product screenshot.',
+        note: 'OMKOM’s own product. Shown: the TillKom landing page, whose figures are sample data.',
     },
     civic: {
         title: 'Civic & geospatial',
         intro: 'Map-based tools that make public information easier to explore.',
-        note: 'OMKOM’s own products. Artwork is illustrative, not product screenshots.',
+        note: 'OMKOM’s own products. Screens from the Botswana Civics site and a PowerPau development build.',
     },
     community: {
         title: 'Community platforms',
         intro: 'Private digital spaces for families, connections and shared stories.',
-        note: 'OMKOM’s own product. Artwork is illustrative, not a product screenshot.',
+        note: 'OMKOM’s own product. Shown: the Sikalame sign-in page, for now.',
     },
 };
 export const projects = {
@@ -128,7 +128,7 @@ export const projects = {
         ],
         tags: ['Commerce', 'Inventory', 'Business operations'],
         disclosure:
-            'The artwork is an illustrative design concept, not a product screenshot. No public launch or measured results are implied.',
+            'The TillKom landing page, designed by OMKOM. Figures on the page are illustrative sample data, and wallet cash-in and cash-out are planned. No public launch or measured results are implied.',
         category: 'business',
         sector: 'Commerce & business operations',
         url: null,
@@ -139,7 +139,7 @@ export const projects = {
         name: 'Botswana Civics',
         status: 'Built and managed by OMKOM',
         summary:
-            'A civic platform connecting public information with geography, places and institutions. The map artwork is schematic and does not show authoritative boundaries.',
+            'A civic platform connecting public information with geography, places and institutions.',
         points: [
             'Public information linked to places',
             'Map-based exploration of Botswana',
@@ -147,7 +147,7 @@ export const projects = {
         ],
         tags: ['Civic technology', 'Geospatial', 'Web application'],
         disclosure:
-            'The artwork is an illustrative design concept, not a product screenshot. No public launch or measured results are implied.',
+            'Home page captured from the Botswana Civics site on 26 December 2026. Area boundaries on the site are approximate. No public launch or measured results are implied.',
         category: 'civic',
         sector: 'Civic information & geography',
         url: null,
@@ -166,7 +166,7 @@ export const projects = {
         ],
         tags: ['Public information', 'Maps', 'Power outages'],
         disclosure:
-            'The artwork is an illustrative design concept, not a product screenshot. No public launch or measured results are implied.',
+            'Screen captured from a PowerPau development build. PowerPau is independent and not affiliated with the utility. No public launch or measured results are implied.',
         category: 'civic',
         sector: 'Outage reports & local information',
         url: null,
@@ -185,7 +185,7 @@ export const projects = {
         ],
         tags: ['Family connections', 'Shared stories', 'Private platform'],
         disclosure:
-            'The artwork is an illustrative design concept, not a product screenshot. No public launch or measured results are implied.',
+            'Sign-in page captured from the Sikalame site on 26 December 2026. Sign-up is by invitation only. No public launch or measured results are implied.',
         category: 'community',
         sector: 'Private family connections & stories',
         url: null,

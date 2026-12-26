@@ -6,9 +6,8 @@ import type { Category, ProjectKey } from '@/lib/portfolio';
 export type PortfolioModal = 'project';
 
 export function usePortfolio() {
-    const [category, setCategory] = useState<Category>('business');
-    const [selectedProject, setSelectedProject] =
-        useState<ProjectKey>('tillkom');
+    const [category, setCategory] = useState<Category>('web');
+    const [selectedProject, setSelectedProject] = useState<ProjectKey>('kwena');
     const [modal, setModal] = useState<PortfolioModal | null>(null);
     const [menuOpen, setMenuOpen] = useState(false);
     const [carousel, setCarousel] = useState({ index: 0, visible: 2 });

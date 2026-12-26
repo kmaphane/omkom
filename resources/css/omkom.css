@@ -323,50 +323,6 @@
     .project {
         min-width: 0;
     }
-    .project-art {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 0.72;
-        text-align: left;
-        overflow: hidden;
-        border-radius: 5px;
-        padding: 24px 20px;
-        display: flex;
-        flex-direction: column;
-        background: #e9e8dd;
-    }
-    .project-art .poster-title {
-        font-family: Georgia, serif;
-        font-size: 32px;
-        letter-spacing: -0.045em;
-        line-height: 1.07;
-        position: relative;
-        z-index: 1;
-    }
-    .project-art .poster-sub {
-        font-size: 8px;
-        margin-top: 12px;
-        line-height: 1.5;
-        position: relative;
-        z-index: 1;
-    }
-    .project-art .open {
-        position: absolute;
-        right: 11px;
-        top: 11px;
-        font-size: 17px;
-        z-index: 2;
-    }
-    .art-label {
-        position: absolute;
-        bottom: 12px;
-        left: 17px;
-        right: 12px;
-        font-size: 7px;
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        z-index: 1;
-    }
     .project h3 {
         font-size: 11px;
         font-weight: 500;
@@ -378,171 +334,6 @@
         font-size: 10px;
         color: var(--muted);
         line-height: 1.6;
-    }
-    .retail {
-        background: #e9e8db;
-        color: #203c35;
-    }
-    .app-window {
-        background: #fffefa;
-        position: absolute;
-        left: 10%;
-        top: 45%;
-        width: 82%;
-        height: 43%;
-        border: 1px solid #bdc6b9;
-        border-radius: 4px;
-        transform: rotate(-7deg);
-        transform-origin: center;
-        transition: transform 0.2s ease-out;
-        padding: 14px;
-        font-size: 7px;
-        color: #34483c;
-    }
-    .app-top {
-        display: flex;
-        justify-content: space-between;
-        padding-bottom: 10px;
-        border-bottom: 1px solid #e4e4d9;
-        font-size: 8px;
-    }
-    .app-body {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 10px;
-        padding-top: 12px;
-        height: 75%;
-    }
-    .app-nav {
-        background: #e6eae0;
-        padding: 8px;
-        line-height: 2.5;
-    }
-    .app-main {
-        padding: 5px;
-    }
-    .app-main strong {
-        font-size: 14px;
-        font-family: Georgia, serif;
-        font-weight: 400;
-    }
-    .bars {
-        height: 50px;
-        display: flex;
-        align-items: end;
-        gap: 7px;
-        margin-top: 10px;
-        border-bottom: 1px solid #c9d3c5;
-    }
-    .bars i {
-        width: 14%;
-        height: var(--h);
-        background: #6e8b78;
-    }
-    .civic {
-        background: #253b3d;
-        color: #fffdf1;
-    }
-    .civic .poster-title {
-        font-size: 30px;
-    }
-    .map-art {
-        position: absolute;
-        inset: 29% -12% 4% 5%;
-        width: 100%;
-        height: 72%;
-        opacity: 0.85;
-    }
-    .map-label {
-        position: absolute;
-        bottom: 35px;
-        left: 17px;
-        font-size: 8px;
-        letter-spacing: 0.08em;
-    }
-    .power {
-        background: #f1eee3;
-        color: #4e4a37;
-    }
-    .phone {
-        position: absolute;
-        width: 60%;
-        height: 50%;
-        top: 40%;
-        left: 24%;
-        background: #fffefa;
-        border: 4px solid #24372f;
-        border-radius: 18px;
-        transform: rotate(8deg);
-        padding: 15px 10px;
-        transition: transform 0.2s ease-out;
-    }
-    .phone b {
-        font-size: 12px;
-        font-weight: 400;
-    }
-    .phone-map {
-        height: 66%;
-        background: repeating-linear-gradient(
-            35deg,
-            #e6eadb,
-            #e6eadb 15px,
-            #c6d0ba 16px,
-            #c6d0ba 18px
-        );
-        margin: 12px -10px 0;
-        position: relative;
-    }
-    .phone-map:after {
-        content: '!';
-        position: absolute;
-        left: 42%;
-        top: 35%;
-        border-radius: 50%;
-        width: 24px;
-        height: 24px;
-        background: var(--orange);
-        color: #fff;
-        text-align: center;
-        line-height: 24px;
-        font-size: 13px;
-    }
-    .family {
-        background: #e5dfd2;
-        color: #514a3f;
-    }
-    .family-tree {
-        display: flex;
-        gap: 8px;
-        justify-content: center;
-        align-items: center;
-        margin-top: 55px;
-        position: relative;
-    }
-    .family-tree:before {
-        content: '';
-        height: 1px;
-        background: #968c79;
-        position: absolute;
-        left: 5%;
-        right: 5%;
-    }
-    .family-tree i {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: #f7f3ea;
-        border: 1px solid #b5a993;
-        display: grid;
-        place-items: center;
-        position: relative;
-        font:
-            18px Georgia,
-            serif;
-    }
-    .family-tree i:nth-child(2) {
-        transform: translateY(-24px);
-        background: #c3b69e;
     }
     .work-tabs {
         display: flex;
@@ -883,13 +674,6 @@
             color: var(--ink);
             box-shadow: inset 0 0 0 1px var(--ink);
         }
-        .project-art:hover .app-window,
-        .project-art:hover .phone {
-            transform: rotate(0);
-        }
-        .project-art:hover .open {
-            color: var(--orange);
-        }
         .client > a:hover img {
             transform: scale(1.02);
         }
@@ -929,13 +713,6 @@
         }
         .projects {
             gap: 12px;
-        }
-        .project-art {
-            padding: 22px 14px;
-        }
-        .project-art .poster-title,
-        .civic .poster-title {
-            font-size: 26px;
         }
         .steps {
             gap: 23px;
@@ -977,10 +754,6 @@
         .portfolio-layout {
             grid-template-columns: 1fr;
             gap: 40px;
-        }
-        .project-art {
-            aspect-ratio: 0.78;
-            padding: 25px 20px;
         }
         .services .service-list {
             grid-template-columns: 1fr 1fr;
@@ -1108,42 +881,6 @@
         }
         .client p {
             font-size: 11px;
-        }
-        .project-art {
-            aspect-ratio: 1.05;
-            padding: 27px;
-        }
-        .project-art .poster-title,
-        .civic .poster-title {
-            font-size: 35px;
-        }
-        .project-art .poster-sub {
-            font-size: 10px;
-            max-width: 150px;
-        }
-        .app-window {
-            top: 46%;
-        }
-        .phone {
-            width: 35%;
-            height: 50%;
-            top: 43%;
-            left: 58%;
-        }
-        .phone b {
-            font-size: 10px;
-        }
-        .map-art {
-            width: 60%;
-            height: 70%;
-            left: 45%;
-            top: 30%;
-        }
-        .map-label {
-            max-width: 160px;
-        }
-        .family-tree {
-            margin-top: 28px;
         }
         .project h3 {
             font-size: 12px;
@@ -1351,8 +1088,6 @@
             color: var(--ink);
             box-shadow: none;
         }
-    }
-    @media (max-width: 1050px) {
     }
     @media (max-width: 800px) {
         .nav a:nth-child(3) {
@@ -1609,44 +1344,6 @@
         border-radius: 6px;
         overflow: hidden;
     }
-    .shot .project-art {
-        aspect-ratio: 16/10;
-        padding: 22px;
-        border-radius: 6px;
-    }
-    .shot .project-art .poster-title {
-        font-size: 27px;
-        max-width: 52%;
-    }
-    .shot .project-art .poster-sub {
-        max-width: 45%;
-    }
-    .shot .app-window {
-        left: 50%;
-        top: 20%;
-        width: 60%;
-        height: 64%;
-    }
-    .shot .phone {
-        left: 62%;
-        top: 9%;
-        width: 27%;
-        height: 86%;
-    }
-    .shot .map-art {
-        inset: auto;
-        left: 52%;
-        top: 4%;
-        width: 46%;
-        height: 92%;
-    }
-    .shot .family-tree {
-        position: absolute;
-        right: 7%;
-        top: 42%;
-        width: 38%;
-        margin: 0;
-    }
     .slide-points {
         list-style: none;
         padding: 0;
@@ -1890,44 +1587,6 @@
         .clients.single .client {
             max-width: none;
         }
-        .shot .project-art {
-            aspect-ratio: 16/10;
-            padding: 18px;
-        }
-        .shot .project-art .poster-title,
-        .shot .civic .poster-title {
-            font-size: 22px;
-        }
-        .shot .project-art .poster-sub {
-            font-size: 8px;
-            max-width: 48%;
-        }
-        .shot .app-window {
-            top: 22%;
-            left: 50%;
-            width: 62%;
-            height: 62%;
-        }
-        .shot .phone {
-            width: 28%;
-            height: 84%;
-            top: 9%;
-            left: 62%;
-        }
-        .shot .map-art {
-            width: 46%;
-            height: 92%;
-            left: 52%;
-            top: 4%;
-        }
-        .shot .family-tree {
-            top: 38%;
-        }
-        .shot .family-tree i {
-            width: 34px;
-            height: 34px;
-            font-size: 14px;
-        }
         .process.band-dark {
             margin-top: 60px;
             padding-block: 50px;
@@ -2001,9 +1660,6 @@
         aspect-ratio: 16/10;
         object-fit: cover;
         object-position: top;
-    }
-    .detail-shot .project-art {
-        border-radius: 0;
     }
     #project-dialog .detail-caption {
         color: #a9b8bb;
@@ -2284,7 +1940,7 @@ html:has(.omkom-site) {
     --line: rgb(255 253 241 / 0.14);
     color: var(--ink);
 }
-.dark .omkom-site :is(.project-art, .detail-media) {
+.dark .omkom-site .detail-media {
     --ink: var(--omkom-ink);
     --cream: var(--omkom-cream);
     --muted: #606866;
