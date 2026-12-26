@@ -2462,3 +2462,267 @@ html:not(.dark) .omkom-site .focus-strip {
         transform: none !important;
     }
 }
+/* Process steps: each step has its own brand accent, from cyan through
+   orange to a blend of both. Bars draw in and steps rise one after another
+   when the section scrolls into view; hovering lifts a step. */
+.omkom-site .steps .step {
+    --accent: var(--omkom-cyan);
+    --delay: 0s;
+    position: relative;
+    border-top-color: rgba(255, 253, 241, 0.1);
+    padding: 15px 12px 18px;
+    margin-inline: -12px;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+.omkom-site .steps .step:nth-child(2) {
+    --accent: #4cc9e3;
+    --delay: 0.14s;
+}
+.omkom-site .steps .step:nth-child(3) {
+    --accent: #f08a3e;
+    --delay: 0.28s;
+}
+.omkom-site .steps .step:nth-child(4) {
+    --accent: var(--omkom-orange);
+    --delay: 0.42s;
+}
+.omkom-site .steps .step:nth-child(5) {
+    --accent: var(--omkom-cyan);
+    --delay: 0.56s;
+}
+.omkom-site .steps .step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay);
+}
+.omkom-site .steps .step:nth-child(5)::before {
+    background: linear-gradient(90deg, var(--omkom-cyan), var(--omkom-orange));
+}
+.omkom-site .steps .step-number {
+    color: var(--accent);
+}
+.omkom-site .steps .step:nth-child(5) .step-number {
+    background: linear-gradient(
+        90deg,
+        var(--omkom-cyan),
+        var(--omkom-orange) 70%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.omkom-site .steps .step-number span {
+    color: var(--accent);
+    opacity: 0.55;
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+.omkom-site .steps .step > :not(.step-number) {
+    transition:
+        opacity 0.6s ease calc(var(--delay) + 0.15s),
+        transform 0.6s ease calc(var(--delay) + 0.15s);
+}
+.omkom-site .steps .step .step-number {
+    transition:
+        opacity 0.6s ease var(--delay),
+        transform 0.6s ease var(--delay);
+}
+.omkom-site .steps:not(.is-shown) .step > * {
+    opacity: 0;
+    transform: translateY(14px);
+}
+.omkom-site .steps.is-shown .step::before {
+    transform: scaleX(1);
+}
+/* Once shown, a soft glow runs along the bars from step to step. */
+.omkom-site .steps.is-shown .step::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 253, 241, 0.85),
+        transparent
+    );
+    opacity: 0;
+    animation: omkom-step-glow 6s ease-in-out infinite;
+    animation-delay: calc(1.4s + var(--delay) * 2.5);
+    pointer-events: none;
+}
+@keyframes omkom-step-glow {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    4% {
+        opacity: 1;
+    }
+    18% {
+        transform: translateX(250%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(250%);
+        opacity: 0;
+    }
+}
+@media (hover: hover) {
+    .omkom-site .steps .step:hover {
+        background: color-mix(in srgb, var(--accent) 12%, transparent);
+        transform: translateY(-4px);
+    }
+    .omkom-site .steps .step:hover .step-number span {
+        opacity: 1;
+        transform: translateX(5px);
+    }
+}
+@media (max-width: 600px) {
+    .omkom-site .steps .step {
+        padding-inline: 12px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .omkom-site .steps .step,
+    .omkom-site .steps .step > *,
+    .omkom-site .steps .step::before {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .omkom-site .steps .step::after {
+        display: none;
+    }
+}
+/* Phone menu button: an orange hamburger that turns into a cross when open. */
+.omkom-site .menu-toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin-left: 6px;
+    border-radius: 50%;
+    color: var(--omkom-orange);
+}
+.omkom-site .menu-toggle span {
+    position: absolute;
+    left: 9px;
+    width: 20px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+        transform 0.3s ease,
+        opacity 0.2s ease,
+        width 0.3s ease;
+}
+.omkom-site .menu-toggle span:nth-child(1) {
+    top: 12px;
+}
+.omkom-site .menu-toggle span:nth-child(2) {
+    top: 18px;
+    width: 14px;
+}
+.omkom-site .menu-toggle span:nth-child(3) {
+    top: 24px;
+}
+.omkom-site .menu-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+.omkom-site .menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+    width: 0;
+}
+.omkom-site .menu-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+.omkom-site .menu-toggle:focus-visible {
+    outline: 2px solid var(--omkom-orange);
+    outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .omkom-site .menu-toggle span {
+        transition: none;
+    }
+}
+/* Phone menu: a full-screen panel under the header. The page behind it is
+   locked and inert until the menu closes. */
+@media (max-width: 600px) {
+    .omkom-site #mobile-nav.open {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 112px 24px 28px;
+        border: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: none;
+        clip-path: none;
+    }
+    .omkom-site #mobile-nav.open > a {
+        font-size: 32px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        animation: omkom-menu-in 0.4s ease-out both;
+    }
+    .omkom-site #mobile-nav.open > a:nth-of-type(2) {
+        animation-delay: 0.05s;
+    }
+    .omkom-site #mobile-nav.open > a:nth-of-type(3) {
+        animation-delay: 0.1s;
+    }
+    .omkom-site #mobile-nav.open > a:nth-of-type(4) {
+        animation-delay: 0.15s;
+    }
+    .omkom-site #mobile-nav.open > a:nth-of-type(5) {
+        animation-delay: 0.2s;
+        border-bottom: 0;
+        color: var(--omkom-orange);
+    }
+    .omkom-site #mobile-nav .mobile-nav-foot {
+        display: grid;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 28px;
+        font-size: 13px;
+        color: var(--muted);
+        animation: omkom-menu-in 0.4s ease-out 0.25s both;
+    }
+    .omkom-site #mobile-nav .mobile-nav-foot a {
+        color: inherit;
+        font: inherit;
+        padding: 0;
+    }
+}
+@keyframes omkom-menu-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .omkom-site #mobile-nav.open > *,
+    .omkom-site #mobile-nav .mobile-nav-foot {
+        animation: none;
+    }
+}

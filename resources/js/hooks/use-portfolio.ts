@@ -79,9 +79,19 @@ export function usePortfolio() {
     }, [category, measure]);
 
     useEffect(() => {
-        document.body.classList.toggle('locked', modal !== null);
+        document.body.classList.toggle('locked', modal !== null || menuOpen);
         return () => document.body.classList.remove('locked');
-    }, [modal]);
+    }, [modal, menuOpen]);
+
+    // The phone menu only exists up to 600px; close it if the screen widens.
+    useEffect(() => {
+        const wide = window.matchMedia('(min-width: 601px)');
+        const close = () => {
+            if (wide.matches) setMenuOpen(false);
+        };
+        wide.addEventListener('change', close);
+        return () => wide.removeEventListener('change', close);
+    }, []);
 
     useEffect(() => {
         const close = (event: globalThis.KeyboardEvent) => {

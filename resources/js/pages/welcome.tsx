@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { OmkomLogo } from '@/components/omkom-logo';
 import { PortfolioDialog } from '@/components/portfolio-dialog';
@@ -32,6 +32,25 @@ export default function Welcome() {
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const isDark = resolvedAppearance === 'dark';
     const [scrolled, setScrolled] = useState(false);
+    const stepsRef = useRef<HTMLDivElement>(null);
+    const [stepsShown, setStepsShown] = useState(false);
+
+    // The process steps light up one after another when they scroll into view.
+    useEffect(() => {
+        const steps = stepsRef.current;
+        if (!steps) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setStepsShown(true);
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: '0px 0px -15% 0px' },
+        );
+        observer.observe(steps);
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         const update = () => setScrolled(window.scrollY > 8);
@@ -113,8 +132,11 @@ export default function Welcome() {
                             aria-controls="mobile-nav"
                             onClick={toggleMenu}
                             aria-expanded={menuOpen}
+                            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                         >
-                            {menuOpen ? 'Close −' : 'Menu ＋'}
+                            <span aria-hidden="true" />
+                            <span aria-hidden="true" />
+                            <span aria-hidden="true" />
                         </button>
                     </header>
                     <nav
@@ -160,9 +182,14 @@ export default function Welcome() {
                         >
                             Let’s talk ↗
                         </a>
+                        <div className="mobile-nav-foot">
+                            <a href={enquiryEmail}>kenna@omkom.co.bw</a>
+                            <a href="tel:+26776787701">+267 76787701</a>
+                            <span>Maun, Botswana</span>
+                        </div>
                     </nav>
                 </div>
-                <main id="main">
+                <main id="main" inert={menuOpen}>
                     <section
                         className="hero band-dark"
                         aria-labelledby="hero-title"
@@ -886,7 +913,10 @@ export default function Welcome() {
                             </div>
                             <p>A proposed working approach</p>
                         </div>
-                        <div className="steps">
+                        <div
+                            ref={stepsRef}
+                            className={`steps${stepsShown ? ' is-shown' : ''}`}
+                        >
                             <div className="step">
                                 <div className="step-number">
                                     01<span aria-hidden="true">⟶</span>
@@ -1004,7 +1034,7 @@ export default function Welcome() {
                         </a>
                     </section>
                 </main>
-                <footer className="band-dark">
+                <footer className="band-dark" inert={menuOpen}>
                     <div className="footer-brand">
                         <a href="#top" aria-label="OMKOM home">
                             <OmkomLogo
